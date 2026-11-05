@@ -1,5 +1,7 @@
 import { parseSetCookieHeader, toCookieOptions } from "better-auth/cookies";
 
+import { privateEnvironment } from "#environment/private-environment.schema.ts";
+
 import type { BetterAuthClientPlugin } from "better-auth";
 
 /**
@@ -57,6 +59,7 @@ export const nextCookiesClientPlugin = {
             const excludedHeaders = new Set([
               "content-length",
               "content-type",
+              "host",
               "cookie",
             ]);
 
@@ -72,7 +75,7 @@ export const nextCookiesClientPlugin = {
             // Top-level navigations (e.g. a hard refresh) carry no Origin or Referer, which
             // Better Auth's CSRF check rejects for cookie-authenticated POSTs
             if (!ctx.headers.has("origin")) {
-              ctx.headers.set("origin", new URL(ctx.url).origin);
+              ctx.headers.set("origin", privateEnvironment.ORIGIN);
             }
 
             ctx.headers.set("cookie", cookieStore.toString());

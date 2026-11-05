@@ -1,7 +1,7 @@
 import { unauthorized } from "next/navigation";
 
 import { GET_AUTH_PROVIDERS } from "#app/(public)/login/_queries/get-auth-providers.query.ts";
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { query } from "#lib/graphql/client.ts";
 
 import { ProfilePage as ProfilePageClient } from "./page.client";

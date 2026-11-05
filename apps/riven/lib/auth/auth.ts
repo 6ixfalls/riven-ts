@@ -48,7 +48,7 @@ const transformLogLevel = (): Exclude<LogLevel, "success"> => {
 
 export const authConfig = {
   secret: frontendSettings.authSecret ?? generateSecret(),
-  baseURL: `http://${settings.host}:${settings.port.toString()}`,
+  baseURL: frontendSettings.origin,
   logger: {
     disabled: !settings.loggingEnabled,
     level: transformLogLevel(),

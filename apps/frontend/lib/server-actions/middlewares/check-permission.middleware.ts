@@ -8,7 +8,7 @@ import { atLeastOnePropertyRequired } from "@repo/util-plugin-sdk/validation";
 import { createMiddleware } from "next-safe-action";
 import z from "zod";
 
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 
 export const PermissionMetadata = z.object({
   permissions: z

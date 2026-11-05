@@ -5,7 +5,7 @@ import z from "zod";
 
 import { registerSchema } from "#app/(public)/login/_form-schemas/register.schema.ts";
 import { loginLogger } from "#app/(public)/login/_utils/logger.ts";
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { actionClient } from "#lib/server-actions/action-client.ts";
 
 export const registerUser = actionClient

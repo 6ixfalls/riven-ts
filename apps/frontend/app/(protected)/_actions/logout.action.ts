@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { loggedInActionClient } from "#lib/server-actions/action-client.ts";
 
 export const logout = loggedInActionClient.action(async () => {

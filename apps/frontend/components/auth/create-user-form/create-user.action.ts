@@ -1,6 +1,6 @@
 "use server";
 
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { permissionActionClient } from "#lib/server-actions/action-client.ts";
 
 import { CreateUserFormSchema } from "./create-user.form-schema";

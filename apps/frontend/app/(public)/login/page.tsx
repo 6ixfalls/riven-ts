@@ -8,7 +8,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "#components/_ui/tabs.tsx";
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { query } from "#lib/graphql/client.ts";
 
 import { LoginForm } from "./_forms/login-form.tsx";

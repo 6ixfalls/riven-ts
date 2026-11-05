@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { headers } from "next/headers";
 
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { isFeatureEnabled } from "#lib/enabled-features.ts";
 
 import { PageWrapper } from "./_components/page-wrapper.tsx";

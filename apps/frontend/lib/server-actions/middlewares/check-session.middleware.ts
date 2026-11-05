@@ -1,6 +1,6 @@
 import { createMiddleware } from "next-safe-action";
 
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 
 export const checkSessionMiddleware = createMiddleware().define(
   async ({ next }) => {

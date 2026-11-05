@@ -1,34 +1,9 @@
-import { ac, admin, manager, user } from "@repo/util-auth/access-control";
-
-import { passkeyClient } from "@better-auth/passkey/client";
-import {
-  adminClient,
-  lastLoginMethodClient,
-  usernameClient,
-} from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 
-import { privateEnvironment } from "#environment/private-environment.schema.ts";
+import { authClientOptions } from "./client-options.ts";
 
-import { nextCookiesClientPlugin } from "./plugins/next-cookies.ts";
-
-export const authClient = createAuthClient({
-  baseURL: privateEnvironment.ORIGIN,
-  plugins: [
-    usernameClient(),
-    adminClient({
-      ac,
-      roles: {
-        admin,
-        manager,
-        user,
-      },
-    }),
-    lastLoginMethodClient(),
-    passkeyClient(),
-    nextCookiesClientPlugin,
-  ],
-});
+// Browser requests use the public, same-origin /api/auth proxy.
+export const authClient = createAuthClient(authClientOptions);
 
 export type User = typeof authClient.$Infer.Session.user;
 

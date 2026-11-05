@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { GET_INSTANCE_SETUP_REQUIRED } from "#app/_queries/get-instance-setup-required.query.ts";
 import { privateEnvironment } from "#environment/private-environment.schema.ts";
-import { authClient } from "#lib/auth/client.ts";
+import { authClient } from "#lib/auth/server-client.ts";
 import { getClient } from "#lib/graphql/client.ts";
 
 import type { AppRoutes, RedirectRoutes } from "./.next/types/routes";
@@ -25,6 +25,8 @@ export async function proxy(request: NextRequest) {
       request.nextUrl.pathname,
       privateEnvironment.BACKEND_URL,
     );
+
+    rewriteUrl.search = request.nextUrl.search;
 
     return NextResponse.rewrite(rewriteUrl);
   }
